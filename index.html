@@ -26659,6 +26659,348 @@ const sx700RearData = [
       }
     ];
 
+    // ==================== נתוני Yamaha Motif ES6 ====================
+    const motifes6FrontData = [
+      {
+        name: 'גלגלת כיפוף צליל (PITCH BEND WHEEL)',
+        category: 'בקרי הבעה ומופעים',
+        rect: [7.30, 66.80, 2.10, 16.50],
+        desc: 'גלגלת קפיצית לכיפוף גובה הצליל כלפי מעלה או מטה בזמן אמת (Pitch Bend) עבור סולואים של גיטרות, סינתיסייזרים, כלי נשיפה וכינורות.',
+        tip: 'הגלגלת חוזרת אוטומטית למרכז בעת שחרורה – ניתן להגדיר את טווח ה-Pitch Bend (למשל ±2 או ±12 חצאי טון) לכל Voice בנפרד.'
+      },
+      {
+        name: 'גלגלת אפנון ואפקטים (MODULATION WHEEL)',
+        category: 'בקרי הבעה ומופעים',
+        rect: [10.70, 66.80, 2.10, 16.50],
+        desc: 'שולטת בעומק הוויברטו (LFO Modulation), פתיחת פילטר, מהירות Rotary Speaker באורגנים או החלפת אלמנטים (XA Control) בצלילי ה-Motif ES.',
+        tip: 'בצלילי כינורות וכלי נשיפה, פתיחה עדינה של ה-Modulation Wheel בסוף תו מעניקה הבעה חיה ומציאותית.'
+      },
+      {
+        name: 'בקר מגע רציף (RIBBON CONTROLLER)',
+        category: 'בקרי הבעה ומופעים',
+        rect: [6.40, 87.50, 7.20, 4.80],
+        desc: 'משטח מגע רגיש להחלקת האצבע לשליטה רציפה בפרמטרים בזמן נגינה (Pitch, Filter Cutoff, עומק אפקט או Scratching בדגימות).',
+        tip: 'ניתן להגדיר אם הבקר יתאפס למרכז עם עזיבת האצבע (Reset) או יישאר בנקודה האחרונה שבה נגעת (Hold).'
+      },
+      {
+        name: 'כפתורי שינוי אוקטבה (OCTAVE DOWN / UP)',
+        category: 'בקרי הבעה ומופעים',
+        rect: [7.20, 54.00, 3.60, 3.20],
+        desc: 'מעלים או מורידים את טווח הצלילים של המקלדת באוקטבה אחת בכל לחיצה (עד ±3 אוקטבות) מבלי לשנות את הטונאליות.',
+        tip: 'לחיצה על שני הכפתורים (DOWN + UP) יחד מאפסת מיד את המקלדת לאוקטבה המקורית (0).'
+      },
+      {
+        name: 'בורר תפקידי הנובים (KNOB CONTROL FUNCTION)',
+        category: 'בקרי זמן אמת (Real-Time Control)',
+        rect: [19.20, 18.20, 1.80, 15.20],
+        desc: 'חמישה כפתורים לבחירת סט הפרמטרים שעליהם שולטים ארבעת הנובים: PAN/SEND (צידוד, Reverb, Chorus, Tempo), ASSIGN (פרמטרים מותאמים), TONE (Cutoff, Resonance, Attack, Release), ARP FX (Swing, Gate, Velocity, UnitMultiply) ו-EQ (4 תחומי תדרים).',
+        tip: 'הנורית הדולקת ליד כל שורה מראה בזמן אמת מה עושה כל אחד מארבעת הנובים כרגע.'
+      },
+      {
+        name: 'נוב שליטה 1 (KN 1 / PAN / CUTOFF / LOW EQ)',
+        category: 'בקרי זמן אמת (Real-Time Control)',
+        rect: [22.40, 23.00, 2.30, 6.20],
+        round: true,
+        desc: 'נוב סיבובי לשליטה מיידית בפרמטר הראשון בשורה הנבחרת: Pan, Filter Cutoff, Reverb/Assign A, Arpeggio Swing או תדר בס (Low EQ).',
+        tip: 'במצב TONE, סיבוב של KN 1 שולט בפתיחה ובסגירה של הפילטר (Cutoff) לצלילי סינתיסייזר.'
+      },
+      {
+        name: 'נוב שליטה 2 (KN 2 / REVERB / RESONANCE / LOW MID)',
+        category: 'בקרי זמן אמת (Real-Time Control)',
+        rect: [24.70, 23.00, 2.30, 6.20],
+        round: true,
+        desc: 'נוב סיבובי לשליטה בפרמטר השני בשורה הנבחרת: עומק Reverb, תהודת פילטר (Resonance), Assign B, Gate Time בארפג׳יו או Low-Mid EQ.',
+        tip: 'שילוב של CUTOFF (KN 1) עם RESONANCE (KN 2) יוצר אפקט פילטר אלקטרוני קלאסי בזמן אמת.'
+      },
+      {
+        name: 'נוב שליטה 3 (KN 3 / CHORUS / ATTACK / HIGH MID)',
+        category: 'בקרי זמן אמת (Real-Time Control)',
+        rect: [27.10, 23.00, 2.30, 6.20],
+        round: true,
+        desc: 'נוב סיבובי לשליטה בפרמטר השלישי בשורה הנבחרת: עומק Chorus, מהירות כניסת הצליל (Attack), Assign 1, Velocity בארפג׳יו או High-Mid EQ.',
+        tip: 'העלאת Attack ב-KN 3 הופכת צליל פסנתר או סינת׳ לצליל רך הנכנס בהדרגה כמו Pad.'
+      },
+      {
+        name: 'נוב שליטה 4 (KN 4 / TEMPO / RELEASE / HIGH EQ)',
+        category: 'בקרי זמן אמת (Real-Time Control)',
+        rect: [29.50, 23.00, 2.30, 6.20],
+        round: true,
+        desc: 'נוב סיבובי לשליטה בפרמטר הרביעי בשורה הנבחרת: קצב (Tempo), זנב דעיכת הצליל (Release), Assign 2, Unit Multiply או תדרים גבוהים (High EQ).',
+        tip: 'במצב PAN/SEND, נוב 4 משמש לשליטה מהירה בטמפו של הארפג׳יאטור והסיקוונסר.'
+      },
+      {
+        name: 'סליידר ווליום ראשי (MASTER VOLUME)',
+        category: 'בקרת שמע ומיקסר',
+        rect: [20.20, 36.50, 1.80, 17.50],
+        desc: 'קובע את עוצמת השמע הכללית של ה-Motif ES6 ביציאות הראשיות (OUTPUT L/MONO, R) וביציאת האוזניות (PHONES).',
+        tip: 'אם לא נשמע סאונד מהכלי, בדוק שסליידר ה-Master Volume וגם ארבעת סליידרי ה-Control Sliders מורמים.'
+      },
+      {
+        name: 'סליידר בקרה 1 (CONTROL SLIDER 1 / ZONE 1)',
+        category: 'בקרת שמע ומיקסר',
+        rect: [22.60, 36.50, 2.20, 17.50],
+        desc: 'במצב Voice שולט בעוצמת Element 1; במצב Performance/Master שולט בעוצמת Part/Zone 1; ובמצב Song/Pattern שולט בעוצמת ערוצים 1/5/9/13.',
+        tip: 'במצב Voice Edit ניתן לראות מיד על המסך אילו אלמנטים פעילים וכך לאזן ביניהם עם ארבעת הסליידרים.'
+      },
+      {
+        name: 'סליידר בקרה 2 (CONTROL SLIDER 2 / ZONE 2)',
+        category: 'בקרת שמע ומיקסר',
+        rect: [25.00, 36.50, 2.20, 17.50],
+        desc: 'שולט בזמן אמת בעוצמה של Element 2 (במצב Voice), Part/Zone 2 (במצב Performance/Master) או ערוצי הסיקוונסר (2/6/10/14).',
+        tip: 'במצב Remote Control של תוכנת DAW (כגון Cubase), הסליידרים הופכים לפיידרים של המיקסר בתוכנה.'
+      },
+      {
+        name: 'סליידר בקרה 3 (CONTROL SLIDER 3 / ZONE 3)',
+        category: 'בקרת שמע ומופע',
+        rect: [27.40, 36.50, 2.20, 17.50],
+        desc: 'שולט בזמן אמת בעוצמה של Element 3 (במצב Voice), Part/Zone 3 (במצב Performance/Master) או ערוצי הסיקוונסר (3/7/11/15).',
+        tip: 'בצלילי אורגן או שכבות (Layers) ניתן להכניס ולהוציא שכבות צליל בצורה חלקה באמצעות הסליידרים.'
+      },
+      {
+        name: 'סליידר בקרה 4 (CONTROL SLIDER 4 / ZONE 4)',
+        category: 'בקרת שמע ומיקסר',
+        rect: [29.80, 36.50, 2.20, 17.50],
+        desc: 'שולט בזמן אמת בעוצמה של Element 4 (במצב Voice), Part/Zone 4 (במצב Performance/Master) או ערוצי הסיקוונסר (4/8/12/16).',
+        tip: 'ניתן לשמור את מצבי ה-Zone השונים בזיכרונות ה-Master Mode לשליטה במקלדות ומודולים חיצוניים.'
+      },
+      {
+        name: 'כפתורי שליטה מרחוק על DAW (REMOTE ON/OFF & R-AUDIO/G-MIDI)',
+        category: 'חיבור למחשב ושליטה (DAW)',
+        rect: [32.90, 21.50, 3.30, 3.50],
+        desc: 'מפעילים את מצב Remote Control שהופך את כפתורי, נובי וסליידרי ה-Motif ES6 לשלט רחוק על תוכנות הקלטה (Cubase, Logic, Sonar), עם מעבר בין ערוצי Audio (נורה אדומה) לערוצי MIDI (נורה ירוקה).',
+        tip: 'ניתן לבחור את תבנית התוכנה הרצויה בתפריט Utility → F4 CTL ASN → SF4 REMOTE.'
+      },
+      {
+        name: 'כפתור הפעלת ארפג׳יאטור (ARPEGGIO ON/OFF)',
+        category: 'ארפג׳יו וליווי',
+        rect: [36.30, 21.50, 1.70, 3.50],
+        desc: 'מדליק או מכבה את מנוע ה-Phrase Factory Arpeggiator של ה-Motif ES הכולל 1,787 תבניות קצב, גיטרות, בסים ותופים.',
+        tip: 'ניתן להחזיק את כפתור [ARPEGGIO ON/OFF] או להשתמש ב-[SF1]–[SF5] כדי להחליף בין 5 סוגי ארפג׳יו שונים תוך כדי נגינה.'
+      },
+      {
+        name: 'כפתורי אפקטים (EFFECT: INSERTION / SYSTEM / MASTER EFFECT)',
+        category: 'מעבד אפקטים (Effects)',
+        rect: [32.90, 29.50, 5.10, 3.50],
+        desc: 'שלושה כפתורי גישה וביטול מהירים למנוע האפקטים: Insertion Bypass (עוקף אפקטי ערוץ), System Bypass (עוקף Reverb/Chorus) ו-Master Effect (מפעיל אפקט מאסטר או אקולייזר 5-Band).',
+        tip: 'שים לב: ב-INSERTION וב-SYSTEM הנורה הדולקת מסמנת מעקף (Bypass), ואילו ב-MASTER EFFECT הנורה הדולקת מסמנת שהאפקט פעיל.'
+      },
+      {
+        name: 'כפתורי טרנספורט לסיקוונסר (SEQ TRANSPORT)',
+        category: 'סיקוונסר והקלטה',
+        rect: [32.80, 38.50, 6.00, 9.20],
+        desc: 'בקרי הניגון וההקלטה של הסיקוונסר המובנה (16 ערוצים): חזרה לתחילת השיר (Top), אחורה (Rewind), קדימה (Forward), הקלטה (Record), עצירה (Stop) וניגון (Play).',
+        tip: 'במצב Remote Control למחשב, כפתורי הטרנספורט שולטים ישירות בהקלטה ובניגון בתוכנת ההקלטה במחשב.'
+      },
+      {
+        name: 'כפתורי בחירת מצב עבודה (MODE: VOICE / PERFORM / MASTER / SONG / PATTERN / FILE / SAMPLING)',
+        category: 'מצבי עבודה (Modes)',
+        rect: [39.80, 25.00, 5.40, 9.00],
+        desc: 'מעבירים בין מצבי העבודה של הסינתיסייזר: Voice (צליל בודד), Perform (שילוב עד 4 צלילים ופיצולים), Master (שליטה ב-4 אזורים ומופעים), Song/Pattern (סיקוונסר ליניארי ומבוסס מקטעים), File (ניהול USB ו-SmartMedia) ו-Integrated Sampling (דגימה).',
+        tip: 'מצב Master מאפשר לסדר את כל הצלילים, השירים והפרפורמנס שלך ברשימה אחת מסודרת להופעה חיה.'
+      },
+      {
+        name: 'כפתורי עריכה, מיקסר והגדרות (MIXING / EFFECT / EDIT / JOB / STORE / UTILITY)',
+        category: 'עריכה ושמירה',
+        rect: [39.80, 34.50, 5.40, 15.00],
+        desc: 'כפתורי הגישה לתפריטי העומק: Mixing (מיקסר 16 ערוצים לשיר/תבנית), Effect (עריכת אפקטים), Edit (עריכת פרמטרים), Job (פעולות עריכה והעתקה), Store (שמירת הגדרות בזיכרון) ו-Utility (הגדרות מערכת כלליות ו-MIDI).',
+        tip: 'זכור ללחוץ על [STORE] ולאשר ב-[ENTER] לאחר שינויים שביצעת ב-Voice או Performance כדי שלא יימחקו בכיבוי.'
+      },
+      {
+        name: 'מסך תצוגה גרפי מרכזי (240×64 BACKLIT GRAPHIC LCD)',
+        category: 'תצוגה ושליטה מרכזית',
+        rect: [47.80, 22.00, 15.20, 17.80],
+        desc: 'מסך LCD גרפי מואר (ירוק) ברזולוציה של 240×64 פיקסלים המציג את שם הצליל/שיר, ערכי פרמטרים, מיקסר, תפריטי עריכה וגרפים של מעטפות ופילטרים.',
+        tip: 'התצוגה בתחתית המסך מתאימה ישירות לשתי שורות הכפתורים שמתחתיו ([SF1]–[SF5] ו-[F1]–[F6]).'
+      },
+      {
+        name: 'כפתור כיוון ניגודיות מסך (LCD CONTRAST)',
+        category: 'תצוגה ושליטה מרכזית',
+        rect: [61.30, 23.00, 1.40, 3.50],
+        round: true,
+        desc: 'חוגה קטנה לכיוון הבהירות והניגודיות (Contrast) של מסך ה-LCD להתאמה מיטבית לתאורת הבמה או האולפן.',
+        tip: 'אם המסך נראה כהה מדי או בהיר מדי מזווית העמידה שלך, סובב בעדינות את החוגה הזו.'
+      },
+      {
+        name: 'כפתורי תת-פונקציה וזיכרונות ארפג׳יו ([SF1]–[SF5])',
+        category: 'ניווט ושליטה במסך',
+        rect: [49.40, 42.50, 12.10, 3.20],
+        desc: 'חמישה כפתורים לבחירת תת-תפריטים המוצגים בשורה התחתונה של המסך, וכן לשמירה ושליפה מהירה של 5 סוגי ארפג׳יו או סצנות שיר (Song Scene).',
+        tip: 'החזקת [STORE] ולחיצה על [SF1]–[SF5] שומרת את הארפג׳יו הנוכחי בזיכרון המהיר.'
+      },
+      {
+        name: 'כפתורי פונקציה ראשיים ([F1]–[F6])',
+        category: 'ניווט ושליטה במסך',
+        rect: [49.40, 46.80, 11.40, 3.20],
+        desc: 'שישה כפתורי פונקציה ראשיים לפתיחת הלשוניות הראשיות בתוך כל מצב (כגון Play, Voice, Common, Oscillator, Filter, MIDI).',
+        tip: 'זהו סרגל הניווט המרכזי של מערכת ההפעלה ב-Motif ES — לחיצה על [F1] מחזירה לרוב למסך הנגינה הראשי.'
+      },
+      {
+        name: 'גלגלת הזנת נתונים (DATA DIAL)',
+        category: 'ניווט והזנת נתונים',
+        rect: [65.80, 29.00, 3.50, 9.20],
+        round: true,
+        desc: 'גלגלת סיבובית מרכזית לשינוי מהיר של ערכים, מעבר בין צלילים, מקצבים ופרמטרים במסך.',
+        tip: 'סיבוב מהיר של הגלגלת מקפיץ ערכים בקפיצות גדולות יותר, בעוד סיבוב איטי מאפשר דיוק של יחידה אחת.'
+      },
+      {
+        name: 'כפתורי הקטנה והגדלה ([DEC/NO] & [INC/YES])',
+        category: 'ניווט והזנת נתונים',
+        rect: [64.70, 39.20, 5.80, 3.20],
+        desc: 'משמשים להעלאה והורדה מדויקת של ערך הפרמטר הנבחר בצעד אחד, וכן לאישור (YES) או ביטול (NO) של פעולות שמירה ו-Job.',
+        tip: 'החזקת אחד מהם ולחיצה על השני מקפיצה את הערך ב-10 צעדים בכל לחיצה — חוסך זמן רב בערכים של 0–127.'
+      },
+      {
+        name: 'חיצי ניווט וכפתורי בקרה (CURSOR / INFORMATION / EXIT / ENTER)',
+        category: 'ניווט והזנת נתונים',
+        rect: [64.70, 42.50, 5.80, 7.80],
+        desc: 'ארבעה חיצי כיוון להזזת הסמן במסך, לצד כפתור INFORMATION (מציג פרטי קבצים/זיכרון), EXIT (חזרה אחורה שלב אחד) ו-ENTER (אישור וכניסה לתת-תפריט).',
+        tip: 'במצב File או Sampling לחיצה על [INFORMATION] מציגה מיד כמה זיכרון פנוי נותר.'
+      },
+      {
+        name: 'כפתורי בחירת בנק וקטגוריה (BANK: PRE 1–6 / USER 1–2 / GM / PLG 1–3)',
+        category: 'בחירת צלילים וזיכרונות',
+        rect: [74.20, 22.50, 14.80, 9.50],
+        desc: 'בוחרים את בנק הצלילים הפעיל (6 בנקי Preset עם 768 צלילים, 2 בנקי User, בנק GM ובנקי כרטיסי הרחבה PLG). כשמצב Category Search פעיל, שורת הבנקים התחתונה בוחרת קטגוריית כלי (A.Piano, Guitar, Synth וכו׳).',
+        tip: 'ה-Motif ES6 מכיל 6 בנקים של צלילי מפעל (PRE 1–6) בנוסף לבנק תופים (DR) ובנק GM.'
+      },
+      {
+        name: 'כפתורי קבוצות ומקטעים (GROUP [A]–[H])',
+        category: 'בחירת צלילים וזיכרונות',
+        rect: [74.20, 34.50, 14.80, 4.00],
+        desc: 'בוחרים את קבוצת הצלילים (A–H, שבכל אחת 16 צלילים) במצב Voice/Performance, או את מקטעי התבנית (Sections A–H) כשכפתור [SECTION] דולק במצב Pattern.',
+        tip: 'שילוב לחיצה על [BANK] + [GROUP] + [NUMBER] שולף כל אחד מאלפי הצלילים בכלי בתוך שנייה.'
+      },
+      {
+        name: 'כפתורי מספרים 1–16 (NUMBER [1]–[16])',
+        category: 'בחירת צלילים וזיכרונות',
+        rect: [74.20, 40.50, 14.80, 9.50],
+        desc: 'משמשים לבחירת צליל/פרפורמנס מספר 1–16 מתוך הקבוצה, או לבחירת ערוץ (Track Select) ולהשתקה/סולו של ערוצים (Mute/Solo) במצב Song/Pattern.',
+        tip: 'בזמן ניגון Pattern או Song, לחיצה על [MUTE] ואז על המספרים מאפשרת להשתיק ולהחזיר תופים, בס או כלים חיים על הבמה.'
+      },
+      {
+        name: 'כפתורי ניהול קטגוריות, מקטעים וערוצים (CATEGORY SEARCH / SECTION / TRACK SELECT / MUTE)',
+        category: 'בחירת צלילים וזיכרונות',
+        rect: [89.50, 29.00, 2.20, 21.00],
+        desc: 'ארבעה כפתורי מצב משמאל/מימין לבנקים: CATEGORY SEARCH (חיפוש צלילים לפי משפחת כלי), SECTION (מעבר למקטעי Pattern A–P), TRACK SELECT (בחירת ערוץ לנגינה והקלטה) ו-MUTE (השתקת ערוצים).',
+        tip: 'לחיצה על [CATEGORY SEARCH] היא הדרך המהירה ביותר למצוא פסנתרים, סקסופונים או כינורות מכל הבנקים במקום אחד.'
+      },
+      {
+        name: 'מקלדת FS בת 61 קלידים עם Aftertouch (61-KEY FS KEYBOARD)',
+        category: 'מקלדת ונגינה',
+        rect: [17.50, 60.50, 77.50, 34.50],
+        desc: 'מקלדת FS המקצועית של ימאהה (61 קלידים חצי-שקולים) עם רגישות מלאה לעוצמת הלחיצה (Initial Touch) ולחיצה נוספת להבעה (Aftertouch).',
+        tip: 'מקלדת ה-FS של ה-Motif ES6 נחשבת לאחת המקלדות הנוחות והעמידות ביותר שייצרה ימאהה להופעות חיות.'
+      }
+    ];
+
+    const motifes6RearData = [
+      {
+        name: 'מתג הפעלה ראשי (POWER ON/OFF)',
+        category: 'חשמל והפעלה',
+        rect: [6.70, 65.50, 1.80, 10.50],
+        desc: 'מפסק ראשי להדלקה וכיבוי של הסינתיסייזר.',
+        tip: 'הנמך תמיד את ה-Master Volume ואת המגברים החיצוניים לפני כיבוי והדלקה למניעת רעש פיצוץ ברמקולים.'
+      },
+      {
+        name: 'שקע כניסת חשמל (AC INLET)',
+        category: 'חשמל והפעלה',
+        rect: [11.30, 62.50, 3.30, 14.50],
+        desc: 'שקע תלת-פיני סטנדרטי (IEC C13) לחיבור כבל החשמל של המכשיר (ספק כוח פנימי מובנה, ללא שנאי חיצוני).',
+        tip: 'השתמש בכבל חשמל מוארק תקין וודא שהוא מוכנס עד הסוף לפני הדלקת הכלי.'
+      },
+      {
+        name: 'תא הרחבה לכרטיס mLAN / יציאות דיגיטליות (mLAN / I/O EXPANSION)',
+        category: 'הרחבות אודיו ודיגיטל',
+        rect: [31.50, 61.50, 17.60, 17.50],
+        desc: 'מכסה תא ההרחבה להוספת כרטיס FireWire mLAN16E (הופך את ה-Motif ES לממשק אודיו/MIDI מרובה ערוצים) או כרטיס AIEB2 (המוסיף יציאות וכניסות דיגיטליות Optical/Coaxial ו-6 יציאות אנלוגיות נוספות).',
+        tip: 'ללא כרטיס הרחבה מותקן, הפתח מכוסה בפלטת מתכת מקורית.'
+      },
+      {
+        name: 'שקע USB להתקני אחסון (USB TO DEVICE)',
+        category: 'חיבורי USB ואחסון',
+        rect: [56.50, 67.50, 2.10, 9.50],
+        desc: 'חיבור USB Type-A לחיבור דיסק-און-קי או כונן חיצוני לשמירה וטעינה של צלילים, דגימות, שירים וקבצי All (.W7A).',
+        tip: 'בעת עבודה עם דגימות גדולות (RAM), חיבור דיסק-און-קי בשקע זה מהיר ונוח הרבה יותר מכרטיס SmartMedia.'
+      },
+      {
+        name: 'שקע USB לחיבור למחשב (USB TO HOST)',
+        category: 'חיבורי USB ו-MIDI',
+        rect: [58.90, 64.50, 1.80, 12.50],
+        desc: 'חיבור USB Type-B לתקשורת MIDI דו-כיוונית מהירה מול המחשב ולשליטה מרחוק בתוכנות DAW (Cubase, Logic וכו׳).',
+        tip: 'חיבור זה מעביר נתוני MIDI ושליטה בלבד (לא אודיו) — הקפד להתקין את דרייבר ה-Yamaha USB-MIDI במחשב.'
+      },
+      {
+        name: 'חיבורי MIDI (THRU / OUT / IN)',
+        category: 'חיבורי USB ו-MIDI',
+        rect: [65.00, 64.50, 6.20, 13.00],
+        desc: 'שלושה שקעי MIDI סטנדרטיים (5 פינים): MIDI IN (קבלת פקודות ממקלדת/מחשב), MIDI OUT (שידור נגינה למודול חיצוני) ו-MIDI THRU (שרשור האות הנכנס למכשיר נוסף).',
+        tip: 'בחיבור מקלדת שליטה 88 קלידים ל-Motif ES6, חבר את ה-OUT שלה ל-MIDI IN של ה-Motif.'
+      },
+      {
+        name: 'כניסת בקר נשיפה (BREATH CONTROLLER)',
+        category: 'בקרי הבעה חיצוניים',
+        rect: [74.00, 64.50, 1.80, 13.00],
+        desc: 'כניסה ייעודית לבקר נשיפה Yamaha BC3 לשליטה חיה בדינמיקה, עוצמה ופילטר של כלי נשיפה וכינורות באמצעות נשיפה.',
+        tip: 'בקר נשיפה פופולרי מאוד בקרב נגני סולו מזרחי וג׳אז על סדרת ה-Motif.'
+      },
+      {
+        name: 'כניסות פדאלי סוויץ׳ (FOOT SWITCH: ASSIGNABLE & SUSTAIN)',
+        category: 'פדאלים ובקרה',
+        rect: [76.00, 64.50, 3.60, 13.00],
+        desc: 'שתי כניסות לפדאל לחיצה (כגון FC4 / FC5): SUSTAIN להחזקת צלילים (דמפר בפסנתר), ו-ASSIGNABLE הניתן לתכנות (הפעלת ארפג׳יו, העברת זיכרונות Master, Tap Tempo ועוד).',
+        tip: 'ניתן לחבר פדאל לפונקציית Program Inc כדי לעבור בין צלילים בהופעה בלי להוריד ידיים מהקלידים.'
+      },
+      {
+        name: 'כניסות פדאלי שליטה רציפים (FOOT CONTROLLER 1 & 2)',
+        category: 'פדאלים ובקרה',
+        rect: [79.70, 64.50, 3.60, 13.00],
+        desc: 'שתי כניסות לפדאל הבעה רציף (כגון Yamaha FC7) לשליטה רציפה בווליום (Expression), מודולציה, פילטר או אפקט Wah-Wah.',
+        tip: 'לחיבור פדאל הבעה תקין נדרש כבל TRS (סטריאו) כפי שמגיע בפדאל Yamaha FC7.'
+      },
+      {
+        name: 'יציאות אודיו נפרדות (ASSIGNABLE OUTPUT R & L)',
+        category: 'יציאות וכניסות שמע',
+        rect: [83.40, 64.50, 3.20, 13.00],
+        desc: 'זוג יציאות אודיו מאוזנות/לא-מאוזנות (1/4 אינץ׳) עצמאיות שאליהן ניתן לנתב ערוצים מסוימים (למשל בס או קליק/תופים) בנפרד מהיציאה הראשית.',
+        tip: 'שימושי בהופעות לשליחת הבס או התופים לערוץ נפרד אצל הטכנאי במיקסר.'
+      },
+      {
+        name: 'יציאות שמע ראשיות (OUTPUT R & L/MONO)',
+        category: 'יציאות וכניסות שמע',
+        rect: [86.70, 64.50, 3.20, 13.00],
+        desc: 'יציאות השמע הסטריאופוניות הראשיות לחיבור למגבר, מיקסר או מוניטורים (1/4 אינץ׳). בחיבור מונו השתמש ביציאת L/MONO בלבד.',
+        tip: 'לחיבור איכותי ונקי מרעשים על במה ארוכה, מומלץ לחבר זוג כבלים דרך קופסת DI סטריאופונית.'
+      },
+      {
+        name: 'יציאת אוזניות (PHONES)',
+        category: 'יציאות וכניסות שמע',
+        rect: [90.10, 64.50, 1.80, 13.00],
+        desc: 'שקע סטריאו 1/4 אינץ׳ לחיבור אוזניות לנגינה שקטה או לניטור באולפן.',
+        tip: 'מומלץ להשתמש באוזניות איכותיות בעכבה של 32–250 אוהם כדי לשמוע את מלוא הטווח הדינמי.'
+      },
+      {
+        name: 'כניסות אודיו חיצוניות וכפתור עוצמה (A/D INPUT R & L + GAIN)',
+        category: 'יציאות וכניסות שמע',
+        rect: [92.10, 64.50, 3.60, 13.00],
+        desc: 'זוג כניסות אודיו (1/4 אינץ׳) לחיבור מיקרופון, גיטרה, נגן חיצוני או סינתיסייזר נוסף לצורך דגימה (Sampling) או עיבוד דרך האפקטים הפנימיים של ה-Motif ES, כולל נוב GAIN להתאמת רגישות הכניסה.',
+        tip: 'למיקרופון או גיטרה (אות מונו) חבר לשקע L בלבד וכוון את כפתור ה-GAIN בגב המכשיר.'
+      },
+      {
+        name: 'חריץ כרטיס זיכרון (SmartMedia 3.3V CARD SLOT)',
+        category: 'אחסון והרחבות',
+        rect: [72.50, 13.50, 5.80, 16.50],
+        desc: 'חריץ עליון-אחורי לכרטיסי זיכרון מסוג SmartMedia (במתח 3.3V, עד 128MB) לטעינה וגיבוי מהיר של קבצים.',
+        tip: 'וודא שהכרטיס הוא 3.3V (פינה חתוכה בצד ימין) והכנס אותו בעדינות עד הקליק.'
+      },
+      {
+        name: 'מכסה תא כרטיסי הרחבה (Plug-in SLOT: PLG150 x3)',
+        category: 'אחסון והרחבות',
+        rect: [82.50, 16.00, 11.20, 20.50],
+        desc: 'פתח גישה להתקנת עד 3 כרטיסי הרחבה מסדרת Modular Synthesis Plug-in System (כגון PLG150-AN, PLG150-DX, PLG150-PF, PLG150-VL, PLG100-VH) המוסיפים מנועי סינתזה ופוליפוניה נוספת.',
+        tip: 'מתחת למכסה זה או בתחתית נמצא גם תא הרחבת זיכרון ה-RAM לדגימות (עד 512MB DIMM PC100/PC133).'
+      }
+    ];
+
     // ==================== ריכוז דגמי Yamaha ====================
     const yamahaModels = [
       {
@@ -26737,8 +27079,7 @@ const sx700RearData = [
         rearImg: 'sx700-rear.png',
         frontData: sx700FrontData,
         rearData: sx700RearData
-      }
-   ,
+      },
       {
         id: 'sx600',
         name: 'Yamaha SX600',
@@ -26749,6 +27090,17 @@ const sx700RearData = [
         rearImg: 'sx600-rear.png',
         frontData: sx600FrontData,
         rearData: sx600RearData
+      },
+      {
+        id: 'motifes6',
+        name: 'Yamaha Motif ES6',
+        tier: 'תחנת עבודה וסינתיסייזר אגדי (Workstation)',
+        isFlagship: false,
+        desc: 'תחנת העבודה הקלאסית והאהובה מסדרת Motif: מקלדת 61 קלידי FS איכותית עם Aftertouch, מנוע AWM2 ב-128 פוליפוניה, בקר Ribbon, 4 סליידרים ו-4 נובים לשליטה בזמן אמת, דוגם מובנה (Sampler), סיקוונסר 16 ערוצים וארפג׳יאטור Phrase Factory.',
+        frontImg: 'motifes6.png',
+        rearImg: 'motifes6-rear.png',
+        frontData: motifes6FrontData,
+        rearData: motifes6RearData
       }
     ];
 
@@ -32348,7 +32700,7 @@ const sx700RearData = [
         title: 'Yamaha',
         badge: '🎹 YAMAHA ARRANGER WORKSTATIONS',
         headerHighlight: 'Yamaha',
-        cardDesc: 'כל סדרת האורגניות המקצועיות של ימאהה (Genos2, Genos, Tyros5, SX920, SX900, SX720, SX700, SX600) עם מיפוי מלא של הפאנל הקדמי והאחורי.',
+        cardDesc: 'כל סדרת האורגניות והוורקסטיישנים המקצועיים של ימאהה (Genos2, Genos, Tyros5, SX920, SX900, SX720, SX700, SX600, Motif ES6) עם מיפוי מלא של הפאנל הקדמי והאחורי.',
         previewImg: 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgoKPHN2ZwogICB4bWxuczpuczM9Imh0dHA6Ly9ucy5hZG9iZS5jb20vQWRvYmVJbGx1c3RyYXRvci8xMC4wLyIKICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIgogICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiCiAgIHhtbG5zOnN2Zz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiCiAgIHhtbG5zOnNvZGlwb2RpPSJodHRwOi8vc29kaXBvZGkuc291cmNlZm9yZ2UubmV0L0RURC9zb2RpcG9kaS0wLmR0ZCIKICAgeG1sbnM6aW5rc2NhcGU9Imh0dHA6Ly93d3cuaW5rc2NhcGUub3JnL25hbWVzcGFjZXMvaW5rc2NhcGUiCiAgIHdpZHRoPSIyODIuMTA4bW0iCiAgIGhlaWdodD0iNjEuNDI0bW0iCiAgIHZpZXdCb3g9IjAgMCAyODIuMTA4IDYxLjQyNCIKICAgdmVyc2lvbj0iMS4xIgogICBpZD0ic3ZnNjUiCiAgIGlua3NjYXBlOnZlcnNpb249IjAuOTIuMyAoMjQwNTU0NiwgMjAxOC0wMy0xMSkiCiAgIHNvZGlwb2RpOmRvY25hbWU9InlhbWFoYWxvZ28uc3ZnIj4KICA8ZGVmcwogICAgIGlkPSJkZWZzNTkiIC8+CiAgPHNvZGlwb2RpOm5hbWVkdmlldwogICAgIGlkPSJiYXNlIgogICAgIHBhZ2Vjb2xvcj0iI2ZmZmZmZiIKICAgICBib3JkZXJjb2xvcj0iIzY2NjY2NiIKICAgICBib3JkZXJvcGFjaXR5PSIxLjAiCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCIKICAgICBpbmtzY2FwZTpwYWdlc2hhZG93PSIyIgogICAgIGlua3NjYXBlOnpvb209IjAuNDk0OTc0NzUiCiAgICAgaW5rc2NhcGU6Y3g9IjYyMS44OTA0OSIKICAgICBpbmtzY2FwZTpjeT0iMjMwLjMxMDU1IgogICAgIGlua3NjYXBlOmRvY3VtZW50LXVuaXRzPSJtbSIKICAgICBpbmtzY2FwZTpjdXJyZW50LWxheWVyPSJsYXllcjEiCiAgICAgc2hvd2dyaWQ9ImZhbHNlIgogICAgIGlua3NjYXBlOndpbmRvdy13aWR0aD0iMTkyMCIKICAgICBpbmtzY2FwZTp3aW5kb3ctaGVpZ2h0PSIxMDI3IgogICAgIGlua3NjYXBlOndpbmRvdy14PSItOCIKICAgICBpbmtzY2FwZTp3aW5kb3cteT0iLTgiCiAgICAgaW5rc2NhcGU6d2luZG93LW1heGltaXplZD0iMSIgLz4KICA8bWV0YWRhdGEKICAgICBpZD0ibWV0YWRhdGE2MiI+CiAgICA8cmRmOlJERj4KICAgICAgPGNjOldvcmsKICAgICAgICAgcmRmOmFib3V0PSIiPgogICAgICAgIDxkYzpmb3JtYXQ+aW1hZ2Uvc3ZnK3htbDwvZGM6Zm9ybWF0PgogICAgICAgIDxkYzp0eXBlCiAgICAgICAgICAgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIgLz4KICAgICAgICA8ZGM6dGl0bGU+PC9kYzp0aXRsZT4KICAgICAgPC9jYzpXb3JrPgogICAgPC9yZGY6UkRGPgogIDwvbWV0YWRhdGE+CiAgPGcKICAgICBpbmtzY2FwZTpsYWJlbD0i44Os44Kk44Ok44O8IDEiCiAgICAgaW5rc2NhcGU6Z3JvdXBtb2RlPSJsYXllciIKICAgICBpZD0ibGF5ZXIxIgogICAgIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTIzNS41NzYpIj4KICAgIDxzd2l0Y2gKICAgICAgIGlkPSJzd2l0Y2gyOSIKICAgICAgIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMjM1LjU3NikiCiAgICAgICBzdHlsZT0iZmlsbDojZmZmZmZmO2ZpbGwtb3BhY2l0eToxIj4KICAgICAgPGZvcmVpZ25PYmplY3QKICAgICAgICAgcmVxdWlyZWRFeHRlbnNpb25zPSJodHRwOi8vbnMuYWRvYmUuY29tL0Fkb2JlSWxsdXN0cmF0b3IvMTAuMC8iCiAgICAgICAgIHg9IjAiCiAgICAgICAgIHk9IjAiCiAgICAgICAgIHdpZHRoPSIxIgogICAgICAgICBoZWlnaHQ9IjEiPgogICAgICAgIDxuczM6cGdmUmVmCiAgICAgICAgICAgeGxpbms6aHJlZj0iI2Fkb2JlX2lsbHVzdHJhdG9yX3BnZiIgLz4KICAgICAgPC9mb3JlaWduT2JqZWN0PgogICAgICA8ZwogICAgICAgICBuczM6ZXh0cmFuZW91cz0ic2VsZiIKICAgICAgICAgaWQ9ImcyNyIKICAgICAgICAgc3R5bGU9ImZpbGw6I2ZmZmZmZjtmaWxsLW9wYWNpdHk6MSI+CiAgICAgICAgPGcKICAgICAgICAgICBpZD0i44Os44Kk44Ok44O8XzEiCiAgICAgICAgICAgbnMzOmxheWVyPSJ5ZXMiCiAgICAgICAgICAgbnMzOmRpbW1lZFBlcmNlbnQ9IjUwIgogICAgICAgICAgIG5zMzpyZ2JUcmlvPSIjNEYwMDgwMDBGRkZGIgogICAgICAgICAgIHN0eWxlPSJmaWxsOiNmZmZmZmY7ZmlsbC1vcGFjaXR5OjEiPgogICAgICAgICAgPGcKICAgICAgICAgICAgIGlkPSJnMjQiCiAgICAgICAgICAgICBzdHlsZT0iZmlsbDojZmZmZmZmO2ZpbGwtb3BhY2l0eToxIj4KICAgICAgICAgICAgPGcKICAgICAgICAgICAgICAgaWQ9Imc4IgogICAgICAgICAgICAgICBzdHlsZT0iZmlsbDojZmZmZmZmO2ZpbGwtb3BhY2l0eToxIj4KICAgICAgICAgICAgICA8cGF0aAogICAgICAgICAgICAgICAgIHN0eWxlPSJmaWxsOiNmZmZmZmY7ZmlsbC1vcGFjaXR5OjEiCiAgICAgICAgICAgICAgICAgaW5rc2NhcGU6Y29ubmVjdG9yLWN1cnZhdHVyZT0iMCIKICAgICAgICAgICAgICAgICBuczM6a25vY2tvdXQ9Ik9mZiIKICAgICAgICAgICAgICAgICBkPSJNIDMwLjcxLDAgQyAxMy43NSwwIDAsMTMuNzQ5IDAsMzAuNzEyIDAsNDcuNjcyIDEzLjc1LDYxLjQyNCAzMC43MSw2MS40MjQgNDcuNjcxLDYxLjQyNCA2MS40MjIsNDcuNjcyIDYxLjQyMiwzMC43MTIgNjEuNDIyLDEzLjc0OSA0Ny42NzIsMCAzMC43MSwwIFogbSAwLDU3Ljk1NyBDIDE1LjY2Myw1Ny45NTcgMy40NjMsNDUuNzU4IDMuNDYzLDMwLjcxMiAzLjQ2MywxNS42NjMgMTUuNjYyLDMuNDY1IDMwLjcxLDMuNDY1IGMgMTUuMDQ4LDAgMjcuMjQ3LDEyLjE5OCAyNy4yNDcsMjcuMjQ3IDAsMTUuMDQ2IC0xMi4xOTksMjcuMjQ1IC0yNy4yNDcsMjcuMjQ1IHoiCiAgICAgICAgICAgICAgICAgaWQ9InBhdGg0IiAvPgogICAgICAgICAgICAgIDxwYXRoCiAgICAgICAgICAgICAgICAgc3R5bGU9ImZpbGw6I2ZmZmZmZjtmaWxsLW9wYWNpdHk6MSIKICAgICAgICAgICAgICAgICBpbmtzY2FwZTpjb25uZWN0b3ItY3VydmF0dXJlPSIwIgogICAgICAgICAgICAgICAgIG5zMzprbm9ja291dD0iT2ZmIgogICAgICAgICAgICAgICAgIGQ9Im0gNTMuMDMyLDQzLjA4IC00LjQ1OSwtNS4yMDcgYyAtMC4wNTUsLTAuMDYzIC0wLjEyLC0wLjExNyAtMC4xOTUsLTAuMTYxIC0wLjIyOCwtMC4xMyAtMC40OTYsLTAuMTMzIC0wLjcxNywtMC4wMjYgdiAwIGMgLTAuNjgxLDAuMzIyIC0xLjUwNCwwLjMxNiAtMi4yMDYsLTAuMDg5IC0wLjYyNSwtMC4zNTggLTEuMDIzLC0wLjk2MiAtMS4xNDcsLTEuNjE4IGggMTBlLTQgQyA0My45OTUsMzQuMzA4IDQyLjk4MywzMi43OCA0MS4zOTYsMzEuODY1IGwgLTEuOTk3LC0xLjE1MiAxMS4zNTMsLTYuNTU0IC0xLjQwNSwtMi40MzUgLTEyLjc1OCw3LjM2NSAtMS41MzMsLTAuODg0IHYgLTEuNzcxIGwgMTIuNzU3LC03LjM2NiAtMS40MDUsLTIuNDM0IC0xMS4zNTIsNi41NTUgdiAtMi4zMDUgYyAwLC0xLjgzMyAtMC44MTgsLTMuNDc0IC0yLjEwNywtNC41OCB2IDAgYyAtMC41MDcsLTAuNDM0IC0wLjgyOSwtMS4wOCAtMC44MjksLTEuODAxIDAsLTAuODExIDAuNDA2LC0xLjUyOSAxLjAyNywtMS45NTcgMC4yMDMsLTAuMTM4IDAuMzM0LC0wLjM3MiAwLjMzNCwtMC42MzUgMCwtMC4wODcgLTAuMDE0LC0wLjE3MSAtMC4wNCwtMC4yNDkgTCAzMS4xNjIsNS4xOTggYyAtMC4wNjMsLTAuMTg5IC0wLjI0MSwtMC4zMjQgLTAuNDUsLTAuMzI0IC0wLjIwOCwwIC0wLjM4NiwwLjEzNSAtMC40NDksMC4zMjQgbCAtMi4yNzgsNi40NjQgYyAtMC4wMjcsMC4wNzggLTAuMDQxLDAuMTYyIC0wLjA0MSwwLjI0OSAwLDAuMjYzIDAuMTMyLDAuNDk3IDAuMzMzLDAuNjM1IGggMTBlLTQgYyAwLjYyLDAuNDI4IDEuMDI3LDEuMTQ2IDEuMDI3LDEuOTU3IDAsMC43MjEgLTAuMzIxLDEuMzY3IC0wLjgzLDEuODAxIC0xLjI5LDEuMTA2IC0yLjEwNiwyLjc0OCAtMi4xMDYsNC41OCB2IDIuMzA1IGwgLTExLjM1MywtNi41NTUgLTEuNDA1LDIuNDM0IDEyLjc1OCw3LjM2NiB2IDEuNzcyIGwgLTEuNTMzLDAuODgzIC0xMi43NTgsLTcuMzY1IC0xLjQwNCwyLjQzNSAxMS4zNTMsNi41NTQgLTEuOTk4LDEuMTUyIGMgLTEuNTg3LDAuOTE1IC0yLjU5OSwyLjQ0MyAtMi45MTIsNC4xMTQgdiAwIGMgLTAuMTI0LDAuNjU2IC0wLjUyMSwxLjI2IC0xLjE0NiwxLjYxOCAtMC43MDMsMC40MDUgLTEuNTI1LDAuNDExIC0yLjIwNywwLjA4OSB2IDAgYyAtMC4yMjIsLTAuMTA2IC0wLjQ4OSwtMC4xMDQgLTAuNzE2LDAuMDI2IC0wLjA3NiwwLjA0NCAtMC4xNDIsMC4wOTkgLTAuMTk1LDAuMTYxIGwgLTQuNDYsNS4yMDUgYyAtMC4xMzEsMC4xNDkgLTAuMTU5LDAuMzY5IC0wLjA1NSwwLjU1MyAwLjEwNCwwLjE3OSAwLjMxLDAuMjY2IDAuNTA0LDAuMjI5IGwgNi43MzgsLTEuMjYyIGMgMC4wODEsLTAuMDE2IDAuMTYyLC0wLjA0NSAwLjIzNiwtMC4wODggMC4yMjksLTAuMTMzIDAuMzYzLC0wLjM2MiAwLjM4MywtMC42MDggMC4wNjEsLTAuNzUgMC40NzksLTEuNDYyIDEuMTgxLC0xLjg2NyAwLjYyMywtMC4zNTggMS4zNDQsLTAuNDA0IDEuOTc1LC0wLjE4MyAxLjYwMywwLjU2NCAzLjQzMiwwLjQ1MSA1LjAxOSwtMC40NjcgbCAxLjk5NywtMS4xNSB2IDEzLjEwOCBoIDIuODEgViAzNi42MTEgbCAxLjUzNCwtMC44ODUgMS41MzMsMC44ODUgdiAxNC43MzEgaCAyLjgxMSBWIDM4LjIzNCBsIDEuOTk2LDEuMTUgYyAxLjU4NywwLjkxOCAzLjQxNywxLjAzMSA1LjAyLDAuNDY3IDAuNjI5LC0wLjIyMiAxLjM1MSwtMC4xNzYgMS45NzUsMC4xODMgMC43MDIsMC40MDUgMS4xMTksMS4xMTcgMS4xOCwxLjg2NyAwLjAxOSwwLjI0NiAwLjE1NCwwLjQ3NiAwLjM4MSwwLjYwOCAwLjA3NSwwLjA0MyAwLjE1NiwwLjA3MiAwLjIzNywwLjA4OCBsIDYuNzM3LDEuMjYyIGMgMC4xOTUsMC4wMzcgMC40LC0wLjA1IDAuNTA1LC0wLjIyOSAwLjEwMSwtMC4xODMgMC4wNzIsLTAuNDAyIC0wLjA1OCwtMC41NSB6IG0gLTI2LjY2NCwtOC4wOSAtMy43NDcsMi4xNjIgYyAtMC43MzQsMC40MjQgLTEuNjcxLDAuMTcyIC0yLjA5NCwtMC41NjEgLTAuNDIzLC0wLjczNSAtMC4xNzIsLTEuNjcyIDAuNTYyLC0yLjA5NiBsIDMuNzQ3LC0yLjE2MyAxLjUzMywwLjg4NiB2IDEuNzcyIHogbSAyLjgxLC0xNC41MDQgYyAwLC0wLjg0OCAwLjY4NiwtMS41MzUgMS41MzMsLTEuNTM1IDAuODQ3LDAgMS41MzQsMC42ODcgMS41MzQsMS41MzUgdiA0LjMyNSBsIC0xLjUzMywwLjg4NCAtMS41MzQsLTAuODg0IHogbSAzLjI5NywxMS4yNDQgLTEuNzYzLDEuMDE3IC0xLjc2NSwtMS4wMTggdiAtMi4wMzcgbCAxLjc2NSwtMS4wMTkgMS43NjMsMS4wMTkgeiBtIDguNDIxLDQuODYyIGMgLTAuNDI0LDAuNzMyIC0xLjM2MywwLjk4NCAtMi4wOTYsMC41NjEgbCAtMy43NDYsLTIuMTY0IHYgLTEuNzcgbCAxLjUzMywtMC44ODYgMy43NDYsMi4xNjMgYyAwLjczNCwwLjQyNCAwLjk4NSwxLjM2IDAuNTYzLDIuMDk2IHoiCiAgICAgICAgICAgICAgICAgaWQ9InBhdGg2IiAvPgogICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDxnCiAgICAgICAgICAgICAgIGlkPSJnMjIiCiAgICAgICAgICAgICAgIHN0eWxlPSJmaWxsOiNmZmZmZmY7ZmlsbC1vcGFjaXR5OjEiPgogICAgICAgICAgICAgIDxwb2x5Z29uCiAgICAgICAgICAgICAgICAgc3R5bGU9ImZpbGw6I2ZmZmZmZjtmaWxsLW9wYWNpdHk6MSIKICAgICAgICAgICAgICAgICBuczM6a25vY2tvdXQ9Ik9mZiIKICAgICAgICAgICAgICAgICBwb2ludHM9IjIzNS4xOSwyNC40NzMgMjI0Ljk0LDI0LjQ3MyAyMjQuOTQsMy45ODEgMjE1LjU3NywzLjk4MSAyMTUuNTc3LDU3LjQ0MiAyMjQuOTQsNTcuNDQyIDIyNC45NCwzMy45NjUgMjM1LjE5LDMzLjk2NSAyMzUuMTksNTcuNDQyIDI0NC43NTcsNTcuNDQyIDI0NC43NTcsMy45ODEgMjM1LjE5LDMuOTgxICIKICAgICAgICAgICAgICAgICBpZD0icG9seWdvbjEwIiAvPgogICAgICAgICAgICAgIDxwb2x5Z29uCiAgICAgICAgICAgICAgICAgc3R5bGU9ImZpbGw6I2ZmZmZmZjtmaWxsLW9wYWNpdHk6MSIKICAgICAgICAgICAgICAgICBuczM6a25vY2tvdXQ9Ik9mZiIKICAgICAgICAgICAgICAgICBwb2ludHM9IjY4LjI1OCwzLjk4MSA3OC42NDksMzYuNzYyIDc4LjY0OSw1Ny40NDIgODkuMDUsNTcuNDQyIDg5LjA1LDM1LjcgOTkuODIyLDMuOTgxIDkxLjA2OSwzLjk4MSA4My45OTgsMjQuODA5IDc3LjU5NywzLjk4MSAiCiAgICAgICAgICAgICAgICAgaWQ9InBvbHlnb24xMiIgLz4KICAgICAgICAgICAgICA8cG9seWdvbgogICAgICAgICAgICAgICAgIHN0eWxlPSJmaWxsOiNmZmZmZmY7ZmlsbC1vcGFjaXR5OjEiCiAgICAgICAgICAgICAgICAgbnMzOmtub2Nrb3V0PSJPZmYiCiAgICAgICAgICAgICAgICAgcG9pbnRzPSIxNTguNTYsMy45ODEgMTU0LjA3NSwyOS40MTIgMTQ4Ljg3NCwzLjk4MSAxMzQuMjU3LDMuOTgxIDEzNC4yNTcsNTcuNDQyIDE0Mi42MzksNTcuNDQyIDE0Mi42MzksMTcuMTQzIDE0OS43OTIsNTIuMTc2IDE1Ny42Miw1Mi4xNzYgMTYzLjk2NCwxNi41NzQgMTYzLjk2NCw1Ny40NDIgMTczLjc5Miw1Ny40NDIgMTczLjc5MiwzLjk4MSAiCiAgICAgICAgICAgICAgICAgaWQ9InBvbHlnb24xNCIgLz4KICAgICAgICAgICAgICA8cGF0aAogICAgICAgICAgICAgICAgIHN0eWxlPSJmaWxsOiNmZmZmZmY7ZmlsbC1vcGFjaXR5OjEiCiAgICAgICAgICAgICAgICAgaW5rc2NhcGU6Y29ubmVjdG9yLWN1cnZhdHVyZT0iMCIKICAgICAgICAgICAgICAgICBuczM6a25vY2tvdXQ9Ik9mZiIKICAgICAgICAgICAgICAgICBkPSJtIDI3My4yODYsMy45ODEgaCAtMTQuNDc5IGwgLTkuNzcsNTMuNDYxIGggOC42NjQgbCAyLjA3MiwtMTIuNDQgaCAxMC43NzcgbCAyLjAxLDEyLjQ0IGggOS41NDcgeiBtIC0xMi4wMjcsMzIuMTA5IDMuOTg0LC0yMy45MSAzLjg2NywyMy45MSB6IgogICAgICAgICAgICAgICAgIGlkPSJwYXRoMTYiIC8+CiAgICAgICAgICAgICAgPHBhdGgKICAgICAgICAgICAgICAgICBzdHlsZT0iZmlsbDojZmZmZmZmO2ZpbGwtb3BhY2l0eToxIgogICAgICAgICAgICAgICAgIGlua3NjYXBlOmNvbm5lY3Rvci1jdXJ2YXR1cmU9IjAiCiAgICAgICAgICAgICAgICAgbnMzOmtub2Nrb3V0PSJPZmYiCiAgICAgICAgICAgICAgICAgZD0ibSAxODcuODQzLDMuOTgxIC05Ljc3Myw1My40NjEgaCA4LjY2NiBsIDIuMDc0LC0xMi40NCBoIDEwLjc3NyBsIDIuMDEsMTIuNDQgaCA5LjU0NSBMIDIwMi4zMiwzLjk4MSBaIG0gMi40NTEsMzIuMTA5IDMuOTg0LC0yMy45MSAzLjg2NywyMy45MSB6IgogICAgICAgICAgICAgICAgIGlkPSJwYXRoMTgiIC8+CiAgICAgICAgICAgICAgPHBhdGgKICAgICAgICAgICAgICAgICBzdHlsZT0iZmlsbDojZmZmZmZmO2ZpbGwtb3BhY2l0eToxIgogICAgICAgICAgICAgICAgIGlua3NjYXBlOmNvbm5lY3Rvci1jdXJ2YXR1cmU9IjAiCiAgICAgICAgICAgICAgICAgbnMzOmtub2Nrb3V0PSJPZmYiCiAgICAgICAgICAgICAgICAgZD0ibSAxMDYuNTIxLDMuOTgxIC05Ljc3Myw1My40NjEgaCA4LjY2NyBsIDIuMDc0LC0xMi40NCBoIDEwLjc3NiBsIDIuMDExLDEyLjQ0IGggOS41NDMgTCAxMjAuOTk4LDMuOTgxIFogbSAyLjQ1MiwzMi4xMDkgMy45ODQsLTIzLjkxIDMuODY2LDIzLjkxIHoiCiAgICAgICAgICAgICAgICAgaWQ9InBhdGgyMCIgLz4KICAgICAgICAgICAgPC9nPgogICAgICAgICAgPC9nPgogICAgICAgIDwvZz4KICAgICAgPC9nPgogICAgPC9zd2l0Y2g+CiAgPC9nPgo8L3N2Zz4K',
         creditPrefix: 'כל הזכויות על דגמי ימאהה שמורות ל',
         creditHandle: "@יוסל'ה מקראקוב",
